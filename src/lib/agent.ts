@@ -17,6 +17,12 @@ export const DEFAULT_SETTINGS: AgentSettings = {
   token: "",
 };
 
+// Agent-server base. Empty = same origin (local Express / `npm start`).
+// Set VITE_API_BASE at build time (e.g. your api subdomain on static hosting
+// like GitHub Pages) to point the UI at a remotely hosted agent server.
+// Never put the Ollama upstream URL here — that stays server-side in .env.
+const API_BASE = ((import.meta.env.VITE_API_BASE as string | undefined) || "").replace(/\/$/, "");
+
 const SETTINGS_KEY = "unbound-settings-v1";
 export function loadSettings(): AgentSettings {
   try {
@@ -40,12 +46,12 @@ export interface Health {
 }
 
 export async function fetchHealth(signal?: AbortSignal): Promise<Health> {
-  const r = await fetch("/api/health", { signal });
+  const r = await fetch(`${API_BASE}/api/health`, { signal });
   return r.json();
 }
 
 export async function fetchModels(): Promise<OllamaModel[]> {
-  const r = await fetch("/api/models");
+  const r = await fetch(`${API_BASE}/api/models`);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const data = await r.json();
   return (data.models ?? []).map((m: Record<string, unknown>) => ({
@@ -73,7 +79,7 @@ export async function runAgent(
 ): Promise<void> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (settings.token.trim()) headers["x-ollama-token"] = settings.token.trim();
-  const res = await fetch("/api/agent", {
+  const res = await fetch(`${API_BASE}/api/agent`, {
     method: "POST",
     headers,
     signal,
