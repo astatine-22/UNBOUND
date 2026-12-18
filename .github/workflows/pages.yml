@@ -31,6 +31,10 @@ jobs:
       - run: npm run build
         env:
           VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+          # Direct-mode default for the static build. This is the public
+          # Cloudflare Worker proxy URL — the real Ollama/Kaggle origin is
+          # a secret inside that Worker and never enters this repo/bundle.
+          VITE_OLLAMA_DIRECT_URL: https://unbound-direct.astatine-22.workers.dev
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

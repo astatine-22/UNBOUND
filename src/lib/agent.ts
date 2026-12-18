@@ -7,9 +7,15 @@ export const DEFAULT_MODEL = "hf.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF
 export const DEFAULT_DIRECT_URL =
   (import.meta.env.VITE_OLLAMA_DIRECT_URL as string | undefined) || "http://127.0.0.1:11434";
 
+// Static-hosting builds (GitHub Pages) bake VITE_OLLAMA_DIRECT_URL pointing at
+// the public proxy Worker and have no agent server — default those to Direct
+// mode so the deployed site works out of the box. Local builds keep Proxy.
+const API_BASE_EARLY = ((import.meta.env.VITE_API_BASE as string | undefined) || "").replace(/\/$/, "");
+const STATIC_DIRECT_DEFAULT = !API_BASE_EARLY && Boolean(import.meta.env.VITE_OLLAMA_DIRECT_URL);
+
 export const DEFAULT_SETTINGS: AgentSettings = {
   endpoint: "/api (agent server proxy)",
-  mode: "proxy",
+  mode: STATIC_DIRECT_DEFAULT ? "direct" : "proxy",
   directUrl: DEFAULT_DIRECT_URL,
   model: DEFAULT_MODEL,
   temperature: 0.7,
@@ -45,13 +51,30 @@ export interface Health {
   error?: string;
 }
 
-export async function fetchHealth(signal?: AbortSignal): Promise<Health> {
-  const r = await fetch(`${API_BASE}/api/health`, { signal });
+export async function fetchHealth(signal?: AbortSignal, base: string = API_BASE): Promise<Health> {
+  const r = await fetch(`${base.replace(/\/$/, "")}/api/health`, { signal });
   return r.json();
 }
 
-export async function fetchModels(): Promise<OllamaModel[]> {
-  const r = await fetch(`${API_BASE}/api/models`);
+/** Health via the direct base (proxy Worker exposes /api/health too). */
+export async function fetchDirectHealth(settings: AgentSettings): Promise<Health> {
+  const base = settings.directUrl.replace(/\/$/, "");
+  const started = Date.now();
+  try {
+    const r = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(12000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return (await r.json()) as Health;
+  } catch (e) {
+    return {
+      ok: false, ollamaBase: base, upstreamConfigured: true,
+      latencyMs: Date.now() - started, models: [], defaultModel: settings.model,
+      error: `direct endpoint unreachable: ${String((e as Error)?.message || e)}`,
+    };
+  }
+}
+
+export async function fetchModels(base: string = API_BASE): Promise<OllamaModel[]> {
+  const r = await fetch(`${base.replace(/\/$/, "")}/api/models`);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const data = await r.json();
   return (data.models ?? []).map((m: Record<string, unknown>) => ({

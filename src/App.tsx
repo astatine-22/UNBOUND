@@ -5,7 +5,7 @@ import ChatConsole from "./components/ChatConsole";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import { Architecture, Capabilities, Footer, MotionDeploy } from "./components/Sections";
-import { fetchHealth, fetchModels, loadSettings, saveSettings, type Health } from "./lib/agent";
+import { fetchDirectHealth, fetchHealth, fetchModels, loadSettings, saveSettings, type Health } from "./lib/agent";
 import type { AgentSettings, OllamaModel } from "./lib/types";
 
 type View = "home" | "chatbot";
@@ -30,15 +30,17 @@ export default function App() {
 
   const refresh = useCallback(async () => {
     try {
-      const h = await fetchHealth();
+      // Direct mode (e.g. static Pages build via the proxy Worker) pings the
+      // direct base instead of the agent server.
+      const h = settings.mode === "direct" ? await fetchDirectHealth(settings) : await fetchHealth();
       setHealth(h);
       if (h.ok) {
-        try { setModels(await fetchModels()); } catch { /* keep previous */ }
+        try { setModels(await fetchModels(settings.mode === "direct" ? settings.directUrl : undefined)); } catch { /* keep previous */ }
       }
     } catch {
       setHealth({ ok: false, ollamaBase: "", latencyMs: 0, models: [], defaultModel: settings.model, error: "agent server unreachable (is `npm run dev:server` running?)" });
     }
-  }, [settings.model]);
+  }, [settings.model, settings.mode, settings.directUrl]);
 
   useEffect(() => { void refresh(); }, [refresh]);
   useEffect(() => {

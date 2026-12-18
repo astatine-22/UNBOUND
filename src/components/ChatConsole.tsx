@@ -400,7 +400,7 @@ export default function ChatConsole({
 
   const modelName = settings.model.split("/").pop() ?? settings.model;
   const proxyDown = settings.mode === "proxy" && health !== null && !health.ok;
-  const online = settings.mode === "direct" ? true : health === null ? null : health.ok;
+  const online = health === null ? null : health.ok;
 
   const sessionList = (
     <div className="flex flex-col h-full">
