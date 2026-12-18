@@ -33,7 +33,21 @@ const SETTINGS_KEY = "unbound-settings-v1";
 export function loadSettings(): AgentSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    if (raw) {
+      const saved = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } as AgentSettings;
+      // Static-hosting migration: visitors who opened the Pages build before
+      // the Direct default existed have Proxy mode (and possibly the old
+      // localhost direct URL) persisted here, which would override the new
+      // default forever. On a static build there is no agent server, so
+      // Proxy can only 404 — migrate those stale saves to Direct/Worker.
+      if (STATIC_DIRECT_DEFAULT) {
+        if (saved.mode === "proxy") saved.mode = "direct";
+        if (!saved.directUrl || /(^|\/\/)(127\.0\.0\.1|localhost)([:/]|$)/.test(saved.directUrl)) {
+          saved.directUrl = DEFAULT_DIRECT_URL;
+        }
+      }
+      return saved;
+    }
   } catch { /* ignore */ }
   return { ...DEFAULT_SETTINGS };
 }
