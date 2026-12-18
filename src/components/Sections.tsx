@@ -17,7 +17,7 @@ function FlowBox({ icon, title, sub, accent = false }: { icon: ReactNode; title:
     <motion.div
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
-      className={`rounded-2xl border p-4 flex-1 min-w-[180px] ${accent ? "border-lime/50 bg-lime/5" : "border-line bg-panel"}`}
+      className={`skeuo-plate rounded-2xl p-4 flex-1 min-w-[180px] ${accent ? "skeuo-accent" : ""}`}
     >
       <span className={`inline-grid place-items-center size-9 rounded-xl ${accent ? "bg-lime text-black" : "bg-panel2 text-lime"}`}>{icon}</span>
       <p className="font-semibold text-white text-sm mt-3">{title}</p>
@@ -39,7 +39,7 @@ function FlowArrow({ label }: { label: string }) {
 
 export function Architecture() {
   return (
-    <section id="architecture" className="border-t border-line bg-[#080908] scroll-mt-16">
+    <section id="architecture" className="skeuo-alt border-t border-black/70 scroll-mt-16">
       <div className="mx-auto max-w-7xl px-4 md:px-6 py-20 md:py-28">
         <SectionHeading
           kicker="02 · Architecture"
@@ -48,7 +48,7 @@ export function Architecture() {
         />
 
         <Reveal delay={0.1} className="mt-12">
-          <div className="rounded-3xl border border-line bg-panel/60 p-5 md:p-7">
+          <div className="skeuo-chassis rounded-3xl p-5 md:p-7">
             <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2">
               <FlowBox icon={<TerminalSquare size={18} />} title="Browser UI" sub="Vite + React + motion/react · Tailwind · sessions in localStorage" />
               <FlowArrow label="SSE · POST /api/agent" />
@@ -72,7 +72,7 @@ export function Architecture() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08, duration: 0.5 }}
-                  className="rounded-2xl border border-dashed border-line bg-[#0a0b0a] p-4"
+                  className="skeuo-well rounded-2xl border-dashed p-4"
                 >
                   <Icon size={17} className="text-lime" />
                   <p className="font-mono text-xs text-white mt-2.5">{name}</p>
@@ -88,7 +88,7 @@ export function Architecture() {
 
         <div className="grid lg:grid-cols-2 gap-6 mt-8">
           <Reveal delay={0.05}>
-            <div className="rounded-3xl border border-line bg-panel p-6 md:p-7 h-full">
+            <div className="skeuo-plate rounded-3xl p-6 md:p-7 h-full">
               <h3 className="font-display text-xl font-bold text-white">The agent loop, step by step</h3>
               <ol className="mt-5 space-y-4">
                 {[
@@ -143,7 +143,7 @@ OLLAMA_ORIGINS="*"
 OLLAMA_NUM_PARALLEL=1
 # ollama serve  +  cloudflared tunnel run <TUNNEL_ID>`}
               />
-              <div className="rounded-3xl border border-line bg-panel p-6 flex-1">
+              <div className="skeuo-plate rounded-3xl p-6 flex-1">
                 <h3 className="font-display text-lg font-bold text-white flex items-center gap-2">
                   <ShieldOff size={18} className="text-lime" /> Uncensored operation
                 </h3>
@@ -215,7 +215,7 @@ export function Capabilities() {
               <motion.div
                 whileHover={{ y: -5 }}
                 transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                className="group rounded-3xl border border-line bg-panel p-6 h-full flex flex-col hover:border-lime/40 transition-colors"
+                className="skeuo-plate group rounded-3xl p-6 h-full flex flex-col"
               >
                 <div className="flex items-center justify-between">
                   <span className="grid place-items-center size-11 rounded-2xl bg-lime/10 text-lime group-hover:scale-110 group-hover:bg-lime group-hover:text-black transition-all">
@@ -229,7 +229,7 @@ export function Capabilities() {
                 <motion.button
                   whileTap={{ scale: 0.95 }}
                   onClick={() => tryPrompt(example)}
-                  className="mt-5 inline-flex items-center gap-2 self-start rounded-full border border-lime/40 text-lime px-4 py-2 font-mono text-[11px] tracking-wide hover:bg-lime hover:text-black transition-colors cursor-pointer"
+                  className="skeuo-gel mt-5 inline-flex items-center gap-2 self-start rounded-full text-black font-semibold px-4 py-2 font-mono text-[11px] tracking-wide cursor-pointer"
                 >
                   <Play size={12} fill="currentColor" /> TRY IT IN THE CHATBOT
                 </motion.button>
@@ -239,7 +239,7 @@ export function Capabilities() {
         </div>
 
         <Reveal delay={0.1} className="mt-6">
-          <div className="rounded-3xl border border-amberx/35 bg-amberx/5 p-6 md:p-7 flex flex-col md:flex-row gap-4 md:items-center">
+          <div className="skeuo-warning rounded-3xl p-6 md:p-7 flex flex-col md:flex-row gap-4 md:items-center">
             <span className="grid place-items-center size-12 rounded-2xl bg-amberx/15 text-amberx shrink-0"><Lock size={22} /></span>
             <div className="flex-1">
               <h3 className="font-display font-bold text-white">Your tunnel is public right now — lock it down</h3>
@@ -260,7 +260,7 @@ export function Capabilities() {
 
 export function MotionDeploy() {
   return (
-    <section id="deploy" className="border-t border-line bg-[#080908] scroll-mt-16">
+    <section id="deploy" className="skeuo-alt border-t border-black/70 scroll-mt-16">
       <div className="mx-auto max-w-7xl px-4 md:px-6 py-20 md:py-28">
         <SectionHeading
           kicker="04 · Motion & deployment"
@@ -284,7 +284,7 @@ export function MotionDeploy() {
             },
           ].map(({ icon: Icon, title, items }, i) => (
             <Reveal key={title} delay={i * 0.08}>
-              <div className="rounded-3xl border border-line bg-panel p-6 h-full">
+              <div className="skeuo-plate rounded-3xl p-6 h-full">
                 <span className="inline-grid place-items-center size-11 rounded-2xl bg-lime/10 text-lime"><Icon size={20} /></span>
                 <h3 className="font-display text-lg font-bold text-white mt-5">{title}</h3>
                 <ul className="mt-4 space-y-2.5">
@@ -332,7 +332,7 @@ docker run -d --name unbound -p 8789:8789 \\
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="rounded-3xl border border-line bg-panel p-6 md:p-7 h-full">
+            <div className="skeuo-plate rounded-3xl p-6 md:p-7 h-full">
               <h3 className="font-display text-xl font-bold text-white">End-to-end test checklist</h3>
               <ul className="mt-5 space-y-3">
                 {[
@@ -366,10 +366,10 @@ docker run -d --name unbound -p 8789:8789 \\
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="skeuo-strip border-t border-black/80">
       <div className="mx-auto max-w-7xl px-4 md:px-6 py-10 flex flex-col md:flex-row items-start md:items-center gap-5">
         <div className="flex items-center gap-2.5">
-          <span className="grid place-items-center size-8 rounded-lg bg-lime text-black"><Zap size={16} strokeWidth={2.6} /></span>
+          <span className="skeuo-gel grid place-items-center size-8 rounded-lg text-black"><Zap size={16} strokeWidth={2.6} /></span>
           <div>
             <p className="font-display font-bold text-white leading-none">UNBOUND<span className="text-lime">.</span></p>
             <p className="font-mono text-[9px] tracking-[0.22em] uppercase text-faint mt-1">uncensored agent · self-hosted</p>

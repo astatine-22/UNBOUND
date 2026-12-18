@@ -112,7 +112,7 @@ export default function App() {
       {!reduce && (
         <motion.div
           style={{ x: gx, y: gy }}
-          className="pointer-events-none fixed top-0 left-0 z-0 size-[520px] rounded-full bg-lime/[0.05] blur-[100px] hidden md:block"
+          className="pointer-events-none fixed top-0 left-0 z-0 size-[520px] rounded-full bg-amberx/[0.07] blur-[100px] hidden md:block"
         />
       )}
 
@@ -147,18 +147,18 @@ export default function App() {
             aria-label="UNBOUND chatbot screen"
           >
             {/* chatbot screen chrome */}
-            <header className="flex items-center gap-3 px-3 md:px-4 h-14 shrink-0 border-b border-line bg-panel/90 backdrop-blur">
+            <header className="skeuo-bar flex items-center gap-3 px-3 md:px-4 h-14 shrink-0 border-b border-black/80">
               <motion.button
                 whileHover={{ x: -2 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={goHome}
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-panel2 px-3.5 py-2 font-mono text-[11px] tracking-wide text-mute hover:text-lime hover:border-lime/40 transition-colors cursor-pointer"
+                className="skeuo-btn inline-flex items-center gap-2 rounded-full px-3.5 py-2 font-mono text-[11px] tracking-wide text-mute hover:text-lime transition-colors cursor-pointer"
                 aria-label="Back to the landing page"
               >
                 <ArrowLeft size={14} /> <span className="hidden sm:inline">Back to site</span><span className="sm:hidden">Back</span>
               </motion.button>
               <span className="hidden sm:block w-px h-6 bg-line" aria-hidden />
-              <span className="grid place-items-center size-9 rounded-xl bg-lime text-black shrink-0">
+              <span className="skeuo-gel grid place-items-center size-9 rounded-xl text-black shrink-0">
                 <Bot size={18} strokeWidth={2.4} />
               </span>
               <div className="min-w-0">
@@ -168,7 +168,7 @@ export default function App() {
                 </p>
               </div>
               <span
-                className="ml-auto inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] shrink-0"
+                className="skeuo-led ml-auto inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[11px] shrink-0"
                 style={{
                   borderColor: up ? "rgba(200,245,66,.4)" : "rgba(255,93,93,.45)",
                   color: up ? "#c8f542" : "#ff8a8a",

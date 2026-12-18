@@ -20,7 +20,7 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
 export function SectionHeading({ kicker, title, sub }: { kicker: string; title: ReactNode; sub?: string }) {
   return (
     <Reveal>
-      <p className="font-mono text-[11px] tracking-[0.3em] uppercase text-lime">{kicker}</p>
+      <p className="skeuo-engraved font-mono text-[11px] tracking-[0.3em] uppercase text-lime">{kicker}</p>
       <h2 className="font-display text-4xl md:text-5xl font-700 font-bold tracking-tight mt-3 text-white">{title}</h2>
       {sub && <p className="text-mute mt-4 max-w-2xl leading-relaxed">{sub}</p>}
     </Reveal>
@@ -37,7 +37,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
         setOk(true);
         setTimeout(() => setOk(false), 1600);
       }}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel2 px-2.5 py-1.5 font-mono text-[11px] text-mute hover:text-lime hover:border-lime/40 transition-colors cursor-pointer"
+      className="skeuo-btn inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-mono text-[11px] text-mute hover:text-lime hover:border-lime/40 transition-colors cursor-pointer"
       aria-label={label}
     >
       {ok ? <Check size={13} className="text-lime" /> : <Copy size={13} />}
@@ -48,8 +48,8 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
 
 export function CodeBlock({ code, title }: { code: string; title?: string }) {
   return (
-    <div className="rounded-2xl border border-line bg-[#090a09] overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-line bg-panel">
+    <div className="skeuo-screen rounded-2xl overflow-hidden">
+      <div className="skeuo-strip flex items-center justify-between px-4 py-2.5 border-b border-black/70">
         <span className="font-mono text-[11px] tracking-wider text-faint uppercase">{title ?? "shell"}</span>
         <CopyButton text={code} />
       </div>

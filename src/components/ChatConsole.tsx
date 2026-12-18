@@ -79,7 +79,7 @@ function ToolCard({ tool, defaultOpen = false }: { tool: ToolCallRecord; default
       initial={{ opacity: 0, y: 10, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ type: "spring", stiffness: 320, damping: 26 }}
-      className={`rounded-xl border overflow-hidden ${err ? "border-danger/40 bg-danger/5" : "border-line bg-[#0a0b0a]"}`}
+      className={`rounded-xl border overflow-hidden ${err ? "border-danger/40 bg-danger/5" : "skeuo-well"}`}
     >
       <button
         onClick={() => setOpen((o) => !o)}
@@ -126,7 +126,7 @@ function ToolCard({ tool, defaultOpen = false }: { tool: ToolCallRecord; default
 function ThinkingBlock({ text, live }: { text: string; live: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="mb-3 rounded-xl border border-line bg-panel2/60 overflow-hidden">
+    <div className="skeuo-well mb-3 rounded-xl overflow-hidden">
       <button onClick={() => setOpen((o) => !o)} className="w-full flex items-center gap-2 px-3.5 py-2.5 cursor-pointer" aria-expanded={open}>
         <BrainCircuit size={15} className="text-amberx" />
         <span className="font-mono text-[11px] tracking-widest uppercase text-amberx">
@@ -408,7 +408,7 @@ export default function ChatConsole({
         <button
           onClick={newChat}
           disabled={busy}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-lime text-black font-semibold text-sm py-2.5 hover:brightness-110 disabled:opacity-40 transition cursor-pointer"
+          className="skeuo-gel w-full inline-flex items-center justify-center gap-2 rounded-xl text-black font-semibold text-sm py-2.5 disabled:opacity-40 transition cursor-pointer"
         >
           <Plus size={16} strokeWidth={2.6} /> New session
         </button>
@@ -427,7 +427,7 @@ export default function ChatConsole({
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: -16 }}
-                className={`group flex items-center gap-1 rounded-xl px-2 ${isActive ? "bg-panel2 border border-line" : "border border-transparent hover:bg-panel2/60"}`}
+                className={`group flex items-center gap-1 rounded-xl px-2 ${isActive ? "skeuo-well" : "border border-transparent hover:bg-panel2/60"}`}
               >
                 <button
                   disabled={busy}
@@ -461,12 +461,12 @@ export default function ChatConsole({
   );
 
   return (
-    <section id="chatbot" className={screen ? "relative flex h-full min-h-0 flex-col bg-panel" : "relative scroll-mt-16 border-t border-line bg-[#070908] bg-grid"}>
+    <section id="chatbot" className={screen ? "relative flex h-full min-h-0 flex-col" : "relative scroll-mt-16 border-t border-black/70 bg-grid"}>
       <span id="console" className="absolute -top-16" aria-hidden />
       {/* dedicated chatbot section header */}
       <div className={screen ? "hidden" : "px-3 md:px-5 pt-7 pb-4 flex flex-wrap items-center gap-x-5 gap-y-3"}>
         <div className="flex items-center gap-3.5">
-          <span className="grid place-items-center size-12 rounded-2xl bg-lime text-black shadow-[0_0_32px_rgba(200,245,66,0.35)]">
+          <span className="skeuo-gel grid place-items-center size-12 rounded-2xl text-black">
             <Bot size={24} strokeWidth={2.2} />
           </span>
           <div>
@@ -484,7 +484,7 @@ export default function ChatConsole({
           <motion.button
             whileTap={{ scale: 0.92 }}
             onClick={toggleFullscreen}
-            className="inline-flex items-center gap-2 rounded-lg border border-lime/40 bg-lime/5 px-3.5 py-2 font-mono text-[11px] text-lime hover:bg-lime hover:text-black transition-colors cursor-pointer"
+            className="skeuo-gel inline-flex items-center gap-2 rounded-lg px-3.5 py-2 font-mono text-[11px] font-semibold text-black transition-colors cursor-pointer"
             aria-label={isFullscreen ? "Exit fullscreen chatbot" : "Open chatbot fullscreen"}
           >
             {isFullscreen ? <Minimize size={14} /> : <Maximize size={14} />}
@@ -495,18 +495,18 @@ export default function ChatConsole({
 
       <div className={screen ? "flex min-h-0 flex-1 flex-col" : "px-3 md:px-5 pb-4 md:pb-5"}>
       <Reveal delay={0.05} className={screen ? "chatbot-shell flex min-h-0 flex-1 flex-col" : "chatbot-shell h-[calc(100dvh-11.5rem)] min-h-[540px] max-h-[1020px]"}>
-        <div ref={cardRef} className={screen ? "chatbot-card relative flex h-full min-h-0 flex-1 overflow-hidden bg-panel" : "chatbot-card relative rounded-3xl border border-line bg-panel shadow-[0_30px_80px_rgba(0,0,0,0.5)] overflow-hidden flex h-full ring-1 ring-white/5"}>
+        <div ref={cardRef} className={screen ? "chatbot-card relative flex h-full min-h-0 flex-1 overflow-hidden" : "skeuo-chassis chatbot-card relative rounded-3xl overflow-hidden flex h-full p-1.5"}>
           {/* sidebar (desktop) */}
-          <aside className="hidden lg:block w-80 shrink-0 border-r border-line bg-[#0a0b0a]">{sessionList}</aside>
+          <aside className="skeuo-side hidden lg:block w-80 shrink-0 border-r border-black/70 rounded-l-2xl">{sessionList}</aside>
 
           {/* main column */}
           <div className="flex-1 flex flex-col min-w-0">
             {/* header */}
-            <div className="flex items-center gap-2.5 px-3.5 md:px-5 h-16 border-b border-line bg-panel shrink-0">
+            <div className="skeuo-strip flex items-center gap-2.5 px-3.5 md:px-5 h-16 border-b border-black/70 shrink-0">
               <button onClick={() => setHistoryOpen(true)} className="lg:hidden p-2 rounded-lg border border-line text-mute cursor-pointer" aria-label="History">
                 <History size={16} />
               </button>
-              <span className="grid place-items-center size-10 rounded-2xl bg-lime text-black shrink-0 shadow-[0_0_18px_rgba(200,245,66,0.3)]">
+              <span className="skeuo-gel grid place-items-center size-10 rounded-2xl text-black shrink-0">
                 <Bot size={20} strokeWidth={2.2} />
               </span>
               <div className="min-w-0">
@@ -541,7 +541,7 @@ export default function ChatConsole({
                     <motion.button
                       whileTap={{ scale: 0.9 }}
                       onClick={regenerateLast}
-                      className="p-2.5 rounded-lg border border-line bg-panel2 text-mute hover:text-lime hover:border-lime/40 transition-colors cursor-pointer"
+                      className="skeuo-btn p-2.5 rounded-lg text-mute hover:text-lime transition-colors cursor-pointer"
                       aria-label="Regenerate last response" title="Regenerate last response"
                     >
                       <RotateCcw size={15} />
@@ -559,7 +559,7 @@ export default function ChatConsole({
                 <motion.button
                   whileTap={{ scale: 0.9 }}
                   onClick={toggleFullscreen}
-                  className="p-2.5 rounded-lg border border-line bg-panel2 text-mute hover:text-lime hover:border-lime/40 transition-colors cursor-pointer"
+                  className="skeuo-btn p-2.5 rounded-lg text-mute hover:text-lime transition-colors cursor-pointer"
                   aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen chatbot"} title="Fullscreen (Esc to exit)"
                 >
                   {isFullscreen ? <Minimize size={15} /> : <Maximize size={15} />}
@@ -567,7 +567,7 @@ export default function ChatConsole({
                 <motion.button
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setSettingsOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-panel2 px-3 py-2 font-mono text-[11px] text-mute hover:text-lime hover:border-lime/40 transition-colors cursor-pointer"
+                  className="skeuo-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-mono text-[11px] text-mute hover:text-lime transition-colors cursor-pointer"
                   aria-label="Settings"
                 >
                   <SlidersHorizontal size={14} /> <span className="hidden sm:inline">Settings</span>
@@ -589,7 +589,7 @@ export default function ChatConsole({
               {messages.length === 0 ? (
                 <div className="max-w-2xl mx-auto pt-4 md:pt-10">
                   <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="text-center">
-                    <span className="inline-grid place-items-center size-14 rounded-2xl bg-lime text-black shadow-[0_0_40px_rgba(200,245,66,0.35)]">
+                    <span className="skeuo-gel inline-grid place-items-center size-14 rounded-2xl text-black">
                       <Sparkles size={26} strokeWidth={2.2} />
                     </span>
                     <h3 className="font-display text-2xl md:text-3xl font-bold text-white mt-5">What should we do?</h3>
@@ -608,7 +608,7 @@ export default function ChatConsole({
                         whileTap={{ scale: 0.98 }}
                         onClick={() => void send(prompt)}
                         disabled={busy}
-                        className="text-left rounded-2xl border border-line bg-panel2/70 p-4 hover:border-lime/50 hover:bg-panel2 transition-colors cursor-pointer group"
+                        className="skeuo-plate text-left rounded-2xl p-4 transition-all cursor-pointer group"
                       >
                         <span className="inline-grid place-items-center size-9 rounded-xl bg-lime/10 text-lime group-hover:scale-110 transition-transform">
                           <Icon size={17} />
@@ -634,7 +634,7 @@ export default function ChatConsole({
                         >
                           <div className="max-w-[85%]">
                             <p className="text-right font-mono text-[10px] tracking-[0.2em] uppercase text-lime mb-1.5">You</p>
-                            <div className="rounded-2xl rounded-tr-md bg-lime/10 border border-lime/25 px-4 py-3 text-[15px] leading-relaxed text-ink whitespace-pre-wrap break-words">
+                            <div className="skeuo-bubble-user rounded-2xl rounded-tr-md px-4 py-3 text-[15px] leading-relaxed text-ink whitespace-pre-wrap break-words">
                               {m.content}
                             </div>
                           </div>
@@ -659,12 +659,12 @@ export default function ChatConsole({
                             </div>
                           )}
                           {m.error ? (
-                            <div className="rounded-2xl border border-danger/40 bg-danger/5 px-4 py-3.5 text-sm leading-relaxed text-[#ffb3b3] whitespace-pre-wrap break-words">
+                            <div className="skeuo-well rounded-2xl px-4 py-3.5 text-sm leading-relaxed text-[#ffb3b3] whitespace-pre-wrap break-words">
                               {m.content}
                             </div>
                           ) : m.content ? (
                             <>
-                              <div className="rounded-2xl rounded-tl-md border border-line bg-panel2/50 px-4 py-3.5 text-ink">
+                              <div className="skeuo-bubble-asst rounded-2xl rounded-tl-md px-4 py-3.5 text-ink">
                                 <AssistantText content={m.content} reveal={revealId === m.id && !reduce} />
                               </div>
                               <button
@@ -707,7 +707,7 @@ export default function ChatConsole({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
                   onClick={() => { const el = scrollRef.current; if (el) { el.scrollTo({ top: el.scrollHeight, behavior: "smooth" }); stickRef.current = true; } }}
-                  className="absolute bottom-40 right-6 z-10 inline-flex items-center gap-1.5 rounded-full border border-line bg-panel2 px-3 py-2 font-mono text-[11px] text-mute hover:text-lime shadow-xl cursor-pointer"
+                  className="skeuo-btn absolute bottom-40 right-6 z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-mono text-[11px] text-mute hover:text-lime cursor-pointer"
                 >
                   <ArrowDown size={13} /> Latest
                 </motion.button>
@@ -736,7 +736,7 @@ export default function ChatConsole({
             {/* offline banner */}
             {proxyDown && (
               <div className="px-4 md:px-6 pb-2 shrink-0">
-                <div className="max-w-3xl mx-auto flex flex-wrap items-center gap-3 rounded-xl border border-amberx/40 bg-amberx/5 px-4 py-3">
+                <div className="skeuo-warning max-w-3xl mx-auto flex flex-wrap items-center gap-3 rounded-xl px-4 py-3">
                   <AlertTriangle size={16} className="text-amberx shrink-0" />
                   <p className="text-xs leading-relaxed text-[#e8cf9a] flex-1 min-w-[220px]">
                     Agent server can't reach Ollama{health?.error ? `: ${health.error.slice(0, 120)}` : ""}.
@@ -754,7 +754,7 @@ export default function ChatConsole({
               <div className="max-w-3xl mx-auto">
                 <motion.div
                   layout
-                  className={`flex items-end gap-2 rounded-2xl border bg-panel2/80 p-2 transition-colors ${busy ? "border-lime/40" : "border-line focus-within:border-lime/50"}`}
+                  className={`skeuo-well flex items-end gap-2 rounded-2xl p-2 transition-shadow ${busy ? "skeuo-accent" : ""}`}
                 >
                   <textarea
                     ref={taRef}
@@ -778,7 +778,7 @@ export default function ChatConsole({
                       key="stop" type="button" onClick={stop}
                       initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
                       whileTap={{ scale: 0.88 }}
-                      className="grid place-items-center size-11 rounded-xl bg-danger text-black shrink-0 cursor-pointer"
+                      className="skeuo-gel-red grid place-items-center size-11 rounded-xl text-white shrink-0 cursor-pointer"
                       aria-label="Stop"
                     >
                       <Square size={17} fill="currentColor" />
@@ -789,7 +789,7 @@ export default function ChatConsole({
                       initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
                       whileHover={draft.trim() ? { scale: 1.06 } : undefined}
                       whileTap={{ scale: 0.88 }}
-                      className="grid place-items-center size-11 rounded-xl bg-lime text-black shrink-0 disabled:opacity-30 disabled:saturate-0 transition cursor-pointer"
+                      className="skeuo-gel grid place-items-center size-11 rounded-xl text-black shrink-0 disabled:opacity-30 disabled:saturate-0 transition cursor-pointer"
                       aria-label="Send"
                     >
                       <Send size={18} strokeWidth={2.4} />
@@ -813,7 +813,7 @@ export default function ChatConsole({
                 <motion.aside
                   initial={{ x: reduce ? 0 : -320 }} animate={{ x: 0 }} exit={{ x: -320 }}
                   transition={{ type: "spring", stiffness: 300, damping: 32 }}
-                  className="lg:hidden absolute inset-y-0 left-0 w-[300px] max-w-[85vw] bg-[#0a0b0a] border-r border-line z-30"
+                  className="skeuo-side lg:hidden absolute inset-y-0 left-0 w-[300px] max-w-[85vw] border-r border-black/70 z-30"
                 >
                   <button onClick={() => setHistoryOpen(false)} className="absolute top-3 right-3 p-1.5 rounded-md text-mute hover:text-white cursor-pointer" aria-label="Close history"><X size={17} /></button>
                   {sessionList}
@@ -874,7 +874,7 @@ function SettingsDrawer({
   };
 
   const inputCls =
-    "w-full rounded-xl border border-line bg-[#090a09] px-3.5 py-2.5 text-sm text-ink outline-none focus:border-lime/50 placeholder:text-faint";
+    "skeuo-input w-full rounded-xl px-3.5 py-2.5 text-sm text-ink outline-none placeholder:text-faint";
   const labelCls = "block font-mono text-[10px] tracking-[0.2em] uppercase text-faint mb-1.5";
 
   return (
@@ -883,15 +883,15 @@ function SettingsDrawer({
       <motion.aside
         initial={{ x: reduce ? 0 : 420 }} animate={{ x: 0 }} exit={{ x: 420 }}
         transition={{ type: "spring", stiffness: 300, damping: 34 }}
-        className="fixed inset-y-0 right-0 w-[min(420px,94vw)] bg-panel border-l border-line z-50 overflow-y-auto"
+        className="skeuo-side fixed inset-y-0 right-0 w-[min(420px,94vw)] border-l border-black/70 z-50 overflow-y-auto"
         role="dialog" aria-label="Agent settings"
       >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-line sticky top-0 bg-panel/95 backdrop-blur z-10">
+        <div className="skeuo-strip flex items-center justify-between px-6 py-5 border-b border-black/70 sticky top-0 z-10">
           <div>
             <h3 className="font-display font-bold text-white text-lg">Agent settings</h3>
             <p className="font-mono text-[10px] text-faint mt-0.5">saved instantly · localStorage</p>
           </div>
-          <button onClick={onClose} className="p-2 rounded-lg border border-line text-mute hover:text-white cursor-pointer" aria-label="Close settings"><X size={17} /></button>
+          <button onClick={onClose} className="skeuo-btn p-2 rounded-lg text-mute hover:text-white cursor-pointer" aria-label="Close settings"><X size={17} /></button>
         </div>
 
         <div className="px-6 py-6 space-y-7">
@@ -904,7 +904,7 @@ function SettingsDrawer({
               ] as const).map((o) => {
                 const sel = settings.mode === o.id;
                 return (
-                  <button key={o.id} onClick={() => set({ mode: o.id })} className={`relative rounded-2xl border p-3.5 text-left cursor-pointer transition-colors ${sel ? "border-lime/60 bg-lime/5" : "border-line bg-panel2 hover:border-lime/30"}`}>
+                  <button key={o.id} onClick={() => set({ mode: o.id })} className={`relative rounded-2xl border p-3.5 text-left cursor-pointer transition-colors ${sel ? "skeuo-well skeuo-accent" : "border-line bg-panel2 hover:border-lime/30"}`}>
                     {sel && <motion.span layoutId="mode-check" className="absolute top-2.5 right-2.5 text-lime"><Check size={15} /></motion.span>}
                     <span className="block text-sm font-semibold text-white">{o.title}</span>
                     <span className="block text-[11px] text-faint mt-1 whitespace-pre-line leading-relaxed">{o.sub}</span>
@@ -970,8 +970,8 @@ function SettingsDrawer({
             />
           </div>
 
-          <div className="rounded-2xl border border-line bg-panel2 p-4">
-            <button onClick={() => void test()} disabled={testing} className="inline-flex items-center gap-2 rounded-xl bg-lime text-black font-semibold text-sm px-4 py-2.5 disabled:opacity-40 cursor-pointer hover:brightness-110 transition">
+          <div className="skeuo-well rounded-2xl p-4">
+            <button onClick={() => void test()} disabled={testing} className="skeuo-gel inline-flex items-center gap-2 rounded-xl text-black font-semibold text-sm px-4 py-2.5 disabled:opacity-40 cursor-pointer transition">
               {testing ? <Loader2 size={15} className="animate-spin" /> : <Zap size={15} />} Test connection
             </button>
             {testResult && (
@@ -983,7 +983,7 @@ function SettingsDrawer({
 
           <button
             onClick={() => onChange({ ...DEFAULT_SETTINGS, mode: settings.mode })}
-            className="w-full rounded-xl border border-line py-2.5 font-mono text-[11px] tracking-widest uppercase text-mute hover:text-danger hover:border-danger/50 transition cursor-pointer"
+            className="skeuo-btn w-full rounded-xl py-2.5 font-mono text-[11px] tracking-widest uppercase text-mute hover:text-danger transition cursor-pointer"
           >
             Reset settings to defaults
           </button>

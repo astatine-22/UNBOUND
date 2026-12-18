@@ -34,13 +34,13 @@ export default function Hero({ health, onOpenChatbot }: { health: Health | null;
   return (
     <section id="top" ref={ref} className="relative overflow-hidden pt-16 bg-grid">
       {/* ambient orbs */}
-      <motion.div style={{ y: yOrb }} className="pointer-events-none absolute -top-40 right-[-10%] size-[560px] rounded-full bg-lime/10 blur-[130px]" />
-      <div className="pointer-events-none absolute top-[420px] left-[-12%] size-[420px] rounded-full bg-amberx/10 blur-[130px]" />
+      <motion.div style={{ y: yOrb }} className="pointer-events-none absolute -top-48 right-[-6%] size-[560px] rounded-full bg-amberx/15 blur-[120px]" />
+      <div className="pointer-events-none absolute top-[420px] left-[-12%] size-[420px] rounded-full bg-lime/[0.06] blur-[130px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 md:px-6 pt-16 md:pt-24 pb-10">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
           <motion.div variants={container} initial="hidden" animate="show" style={{ opacity }}>
-            <motion.p variants={item} className="inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/5 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.18em] uppercase text-lime">
+            <motion.p variants={item} className="skeuo-tag inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] tracking-[0.18em] uppercase text-lime">
               <Sparkles size={13} /> Uncensored agent · Your Kaggle Ollama
             </motion.p>
 
@@ -61,7 +61,7 @@ export default function Hero({ health, onOpenChatbot }: { health: Health | null;
                 onClick={onOpenChatbot}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="inline-flex items-center gap-2 rounded-full bg-lime text-black font-semibold px-7 py-3.5 text-sm shadow-[0_0_36px_rgba(200,245,66,0.35)] cursor-pointer"
+                className="skeuo-gel inline-flex items-center gap-2 rounded-full text-black font-semibold px-7 py-3.5 text-sm cursor-pointer"
               >
                 <Zap size={17} strokeWidth={2.5} /> Open the chatbot screen
               </motion.button>
@@ -69,20 +69,20 @@ export default function Hero({ health, onOpenChatbot }: { health: Health | null;
                 href="#architecture"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-7 py-3.5 text-sm font-medium text-ink hover:border-lime/50"
+                className="skeuo-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium text-ink"
               >
                 How it works <ArrowRight size={16} />
               </motion.a>
             </motion.div>
 
-            <motion.div variants={item} className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-line bg-line max-w-xl">
+            <motion.div variants={item} className="skeuo-well mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px rounded-2xl overflow-hidden max-w-xl">
               {[
                 { k: "MODEL", v: "Qwythos-9B BF16" },
                 { k: "CONTEXT", v: "65,536 tokens" },
                 { k: "TOOLS", v: "search · fetch · calc" },
                 { k: "ENDPOINT", v: up ? `${health?.latencyMs}ms live` : "checking…" },
               ].map((s) => (
-                <div key={s.k} className="bg-panel px-4 py-3.5">
+                <div key={s.k} className="skeuo-plate px-4 py-3.5">
                   <p className="font-mono text-[9px] tracking-[0.22em] text-faint">{s.k}</p>
                   <p className="font-mono text-[12.5px] text-ink mt-1 truncate">{s.v}</p>
                 </div>
@@ -102,19 +102,19 @@ export default function Hero({ health, onOpenChatbot }: { health: Health | null;
               my.set((e.clientY - r.top) / r.height - 0.5);
             }}
             onMouseLeave={() => { mx.set(0); my.set(0); }}
-            className="relative rounded-3xl border border-line bg-panel/90 backdrop-blur shadow-2xl"
+            className="skeuo-chassis relative rounded-3xl p-1.5"
           >
-            <div className="flex items-center gap-2 px-5 py-3.5 border-b border-line">
-              <span className="size-2.5 rounded-full bg-danger/80" />
-              <span className="size-2.5 rounded-full bg-amberx/80" />
-              <span className="size-2.5 rounded-full bg-lime/80" />
+            <div className="flex items-center gap-2 px-4 pt-3 pb-3">
+              <span className="skeuo-dot-red size-3 rounded-full" />
+              <span className="skeuo-dot-amber size-3 rounded-full" />
+              <span className="skeuo-dot-green size-3 rounded-full" />
               <span className="ml-2 font-mono text-[11px] text-faint">kaggle · ollama-tunnel — live check</span>
               <span className={`ml-auto inline-flex items-center gap-1.5 font-mono text-[10px] ${up ? "text-lime" : "text-danger"}`}>
                 <span className={`size-1.5 rounded-full ${up ? "bg-lime animate-pulse-dot" : "bg-danger"}`} />
                 {up ? "200 OK" : "…"}
               </span>
             </div>
-            <div className="px-5 py-5 font-mono text-[12.5px] leading-[1.9] overflow-x-auto">
+            <div className="skeuo-screen mx-3 mb-3 rounded-xl px-5 py-5 font-mono text-[12.5px] leading-[1.9] overflow-x-auto">
               <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="text-faint whitespace-nowrap">
                 $ curl https://your-ollama-host.example/api/tags
               </motion.p>
@@ -134,7 +134,7 @@ export default function Hero({ health, onOpenChatbot }: { health: Health | null;
                 $ <span className="text-lime">ollama serve</span> → cloudflared tunnel → this UI<span className="animate-blink text-lime">▋</span>
               </motion.p>
             </div>
-            <div className="grid grid-cols-3 divide-x divide-line border-t border-line">
+            <div className="grid grid-cols-3 divide-x divide-black/60 border-t border-black/70 mx-3 mb-3 rounded-xl skeuo-strip overflow-hidden">
               {[
                 { icon: Search, label: "Bing + DDG" },
                 { icon: Globe, label: "URL fetch" },
@@ -165,7 +165,7 @@ export default function Hero({ health, onOpenChatbot }: { health: Health | null;
       </div>
 
       {/* marquee */}
-      <div className="relative border-y border-line bg-panel/60 py-3 overflow-hidden">
+      <div className="skeuo-bar relative border-y border-black/80 py-3 overflow-hidden">
         <div className="flex whitespace-nowrap animate-marquee w-max">
           {[...MARQUEE, ...MARQUEE].map((word, i) => (
             <span key={i} className="mx-6 font-mono text-xs tracking-[0.3em] text-faint">
